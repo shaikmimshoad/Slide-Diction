@@ -1,0 +1,417 @@
+﻿Slide Diction â€” E:\Slide Diction
+à¦•à§‹à¦¨ à¦«à¦¾à¦‡à¦²à§‡ à¦•à§€ à¦†à¦›à§‡, à¦†à¦° à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦•à§‹à¦¨ à¦«à¦¾à¦‡à¦² à¦–à§à¦²à¦¬à§‡à¦¨
+
+==================================================
+à¦šà¦¾à¦²à§ à¦•à¦°à¦¾
+==================================================
+
+à¦à¦‡ à¦«à§‹à¦²à§à¦¡à¦¾à¦°à§‡ à¦¯à¦¾à¦¨:
+  E:\Slide Diction
+
+PowerShell-à¦:
+  cd E:\Slide Diction
+  python -m pip install -r requirements.txt
+  python app.py
+
+à¦…à¦¥à¦¬à¦¾:
+  E:\Slide Diction\Slide DictionFresh.bat
+
+à¦¶à§à¦§à§ app-à¦à¦° à¦œà¦¨à§à¦¯ à¦†à¦¸à¦² software à¦®à§à¦›à¦¬à§‡à¦¨ à¦¨à¦¾à¥¤ NLLB model à¦à¦–à¦¨ à¦à¦–à¦¾à¦¨à§‡ à¦¨à§‡à¦‡à¥¤
+translation_engine\models à¦«à§‹à¦²à§à¦¡à¦¾à¦° à¦¸à¦°à¦¾à¦¨à§‹/à¦®à§à¦›à§‡ à¦«à§‡à¦²à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤ à¦ªà§à¦°à¦¥à¦®à¦¬à¦¾à¦°
+app start à¦¬à¦¾ à¦ªà§à¦°à¦¥à¦® Translate-à¦ `ensure_model()` NLLB model/tokenizer à¦†à¦¬à¦¾à¦°
+download à¦•à¦°à¦¤à§‡ à¦ªà¦¾à¦°à§‡à¥¤ à¦¤à¦¾à¦° à¦œà¦¨à§à¦¯ internet à¦¦à¦°à¦•à¦¾à¦°à¥¤ NLLB model download à¦¹à¦²à§‡ à¦¸à§‡à¦Ÿà¦¾
+à¦†à¦¬à¦¾à¦° `translation_engine\models`-à¦ à¦¤à§ˆà¦°à¦¿ à¦¹à¦¬à§‡à¥¤
+
+==================================================
+à¦®à§‚à¦² à¦«à¦¾à¦‡à¦²à¦—à§à¦²à§‹
+==================================================
+
+app.py
+  à¦…à§à¦¯à¦¾à¦ªà§‡à¦° main entry pointà¥¤ `python app.py` à¦šà¦¾à¦²à¦¾à¦²à§‡ à¦à¦Ÿà¦¾ à¦¶à§à¦°à§ à¦¹à¦¯à¦¼à¥¤
+  QtWebEngine sandbox à¦¬à¦¨à§à¦§ à¦•à¦°à§‡, `Slide Diction.main()` call à¦•à¦°à§‡à¥¤
+  App name/title à¦¬à¦¾ startup à¦ªà¦°à¦¿à¦¬à¦°à§à¦¤à¦¨ à¦•à¦°à¦¤à§‡ `Slide Diction.py`-à¦“ à¦¦à§‡à¦–à§à¦¨à¥¤
+
+Slide DictionFresh.bat
+  Windows double-click launcherà¥¤ `python "%~dp0app.py"` à¦šà¦¾à¦²à¦¾à¦¯à¦¼à¥¤
+  `PYTHONIOENCODING=utf-8`, `QTWEBENGINE_DISABLE_SANDBOX=1` à¦¸à§‡à¦Ÿ à¦•à¦°à§‡à¥¤
+  launcher à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦à¦Ÿà¦¾ à¦–à§à¦²à¦¬à§‡à¦¨à¥¤
+
+Slide Diction.py
+  à¦®à§‚à¦² PySide6 application codeà¥¤ à¦…à¦§à¦¿à¦•à¦¾à¦‚à¦¶ à¦•à¦¾à¦œ à¦à¦–à¦¾à¦¨à§‡ à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦¹à¦¬à§‡à¥¤
+
+  à¦¯à¦¾ à¦•à§€ à¦•à¦°à§‡:
+  â€¢ Qt/QWebEngine window, `english.html`, QtWebChannel bridge (`pptBridge`) setup
+  â€¢ `APP_NAME="Slide Diction"`, app data folder `%APPDATA%\Slide Diction`
+  â€¢ courses/lessons à¦¤à§ˆà¦°à¦¿/à¦¸à¦‚à¦°à¦•à§à¦·à¦£/à¦®à§à¦›à§‡ à¦«à§‡à¦²à¦¾, `Courses`, `CourseImages`
+  â€¢ `sourcePath`, `originalPath`, `lessonDir`, `translatedPath`, `remainingPath`
+  â€¢ **Translate** button-à¦à¦° `translateLessonBuiltin()`
+  â€¢ built-in `translation_engine\Slide Diction_translate` engine loading
+  â€¢ `_get_builtin_translation_engine()`, `_BUILTIN_ENGINE`
+  â€¢ app start-à¦ background `_preload_translation_engine()`
+  â€¢ NLLB model/fonts `ensure_model()`, `ensure_fonts()` call à¦•à¦°à¦¾
+  â€¢ output PDF-à¦à¦° `Slide Diction` handling, `process_download()`
+  â€¢ `Slide Diction_Bangla_Combined.pdf`, `Slide Diction_Remaining_English_round_*.pdf`
+  â€¢ translated page count/progress (`translationProgress`, `translationDetected`)
+  â€¢ **Google Classroom** local API `127.0.0.1:47831`
+  â€¢ classroom download folder `CLASSROOM_INBOX = DOWNLOADS`
+    (Windows-à¦ `C:\Users\shoad\Downloads`)
+  â€¢ `CLASSROOM_URL = https://classroom.google.com/`
+  â€¢ `CLASSROOM_EXTENSION_DIR`, `CLASSROOM_EXTENSION_ID`, `CLASSROOM_STORE_URL`
+  â€¢ `CLASSROOM_EXT_INSTALL_DIR`
+  â€¢ `Slide Diction` filename detection (`is_Slide Diction_download`, `scan_downloads`)
+  â€¢ `Slide Diction... [cls-...] [clsk-...]` Classroom filename parsing
+    (`CLS_TAG_RE`, `CLS_KEY_RE`)
+  â€¢ `scan_classroom_inbox()`, `_classroom_jobs()`, `scan_downloads()`
+  â€¢ `classroom_index.json`, `classroom_extension_seen.flag`
+  â€¢ **Microsoft Edge** opening (`_open_in_edge`, `msedge.exe`)
+  â€¢ `openInEdge`, `installClassroomExtension`, `openBrowserExtensionsPage`
+  â€¢ `startClassroomImport`, `startClassroomCourseImport`
+  â€¢ app data/log paths `%APPDATA%\Slide Diction`
+
+à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦•à§€ à¦–à§à¦²à¦¬à§‡à¦¨ (Slide Diction.py):
+  â€¢ `CLASSROOM_INBOX` à¦¬à¦¦à¦²à¦¾à¦¤à§‡ â†’ `CLASSROOM_INBOX = DOWNLOADS`
+  â€¢ downloads folder à¦¬à¦¦à¦²à¦¾à¦¤à§‡ â†’ `DOWNLOADS`
+  â€¢ Google Classroom URL â†’ `CLASSROOM_URL`
+  â€¢ extension ID â†’ `CLASSROOM_EXTENSION_ID`
+  â€¢ webstore link â†’ `CLASSROOM_STORE_URL`
+  â€¢ extension source folder â†’ `CLASSROOM_EXTENSION_DIR`
+  â€¢ Edge opening â†’ `_open_in_edge`
+  â€¢ `Slide Diction` filename matching â†’ `is_Slide Diction_download`, `scan_downloads`
+  â€¢ Classroom scan/detect â†’ `scan_classroom_inbox`, `_classroom_jobs`, `scan_downloads`
+  â€¢ `[cls-...]` / `[clsk-...]` parsing â†’ `CLS_TAG_RE`, `CLS_KEY_RE`
+  â€¢ translation progress â†’ `translationProgress`, `translationDetected`
+  â€¢ translation start â†’ `translateLessonBuiltin`
+  â€¢ model/font preload â†’ `_preload_translation_engine`, `_get_builtin_translation_engine`
+  â€¢ output pipeline â†’ `process_download`
+  â€¢ app data location â†’ `APP_NAME`, `APPDATA`
+
+reader_panel.py
+  Reader UIà¥¤ PDF pages/side-by-side view, page controls, bookmarks/notes à¦‡à¦¤à§à¦¯à¦¾à¦¦à¦¿à¥¤
+  Reader-à¦à¦° keyboard, page rendering, progress bar à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦à¦Ÿà¦¾ à¦–à§à¦²à¦¬à§‡à¦¨à¥¤
+
+==================================================
+HTML / UI à¦«à¦¾à¦‡à¦²
+==================================================
+
+english.html
+  Slide Diction-à¦° main UIà¥¤ courses/lessons, Translate button, Google Classroom,
+  Tools, onboarding, translation progress, classroom progressà¥¤
+
+  à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡:
+  â€¢ Translate button â†’ `translateBuiltin`, `translateLessonBuiltin`
+  â€¢ progress bar â†’ `onTranslationProgress`, `progress`, `wfFill`, `wfProgress`
+  â€¢ translated/remaining pages â†’ `onTranslationDetected`
+  â€¢ **Import from Google Classroom** / **Import course from Google Classroom**
+    â†’ `importCourseFromClassroom`, `startClassroomCourses`
+  â€¢ classroom modal/progress â†’ `classroomModal`, `clsProg`, `onClassroomNotice`
+  â€¢ first-run `addExtensionScreen` â†’ `add_extension.html`
+  â€¢ `forceContinueOnboarding`, `finishOnboarding`, `onboardingDone`, `userName`
+  â€¢ `userLanguage`, `userCourses`, `pendingLessons`
+  â€¢ Claude workflow labels/buttons (legacy) â†’ `openClaude`, `openClaudeBtn`
+  â€¢ `Slide Diction` workflow text/status
+  â€¢ Tools/glossary â†’ `toolsModal`, `glossaryBox`, `saveGlossary`
+  â€¢ `screen`, `intro`, `page`, CSS, JavaScript inside `<script>`
+
+add_extension.html
+  à¦†à¦²à¦¾à¦¦à¦¾ standalone first-run **Add the extension** pageà¥¤
+  à¦¸à¦¹à¦œà§‡ edit à¦•à¦°à¦¾à¦° à¦œà¦¨à§à¦¯ à¦†à¦²à¦¾à¦¦à¦¾ à¦°à¦¾à¦–à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤
+
+  à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡:
+  â€¢ extension page title/text â†’ heading `<h1>`
+  â€¢ webstore links list â†’ `<ul class="storeLinks" id="storeLinks">`
+  â€¢ **Add the extension** button â†’ `window.addExtension`
+  â€¢ **force continue** note/button â†’ `window.forceContinue`
+  â€¢ Microsoft Edge message
+  â€¢ extension ID note
+  â€¢ `bridge.openInEdge`, `bridge.installClassroomExtension`
+  â€¢ `qrc:///qtwebchannel/qwebchannel.js`
+
+==================================================
+Google Classroom extension
+==================================================
+
+classroom_extension/manifest.json
+  Extension manifestà¥¤ name/version, permissions, host_permissions,
+  content scripts, iconsà¥¤ `Slide Diction` download behavior à¦¨à¦¯à¦¼; permissions à¦à¦–à¦¾à¦¨à§‡à¥¤
+  `downloads`, `downloads.ui`, `storage`, `classroom.google.com`, Drive links,
+  `http://127.0.0.1:47831/*`à¥¤
+
+classroom_extension/background.js
+  Extension background service workerà¥¤ **à¦à¦‡ file-à¦‡ scan/download à¦¸à¦¬à¦šà§‡à¦¯à¦¼à§‡ à¦¬à§‡à¦¶à¦¿**à¥¤
+
+  à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡:
+  â€¢ download folder/subfolder â†’ `FOLDER`, `suggestedName`
+  â€¢ filename `Slide Diction - ...` â†’ `Slide Diction`, `suggestedName`
+  â€¢ `[cls-<id>]`, `[clsk-<key>]` â†’ `chrome.downloads.onDeterminingFilename`
+  â€¢ real browser download â†’ `downloadOne`, `browserDownload`
+  â€¢ `chrome.downloads.download`, `saveAs`, `conflictAction`
+  â€¢ download hide UI â†’ `hideDownloadUi`
+  â€¢ scanned Google Classroom pages finding files â†’ `crawl`, `visit`, `fetchAndUpload`
+  â€¢ helper tab â†’ `chrome.tabs.create`, `chrome.tabs.update`, `chrome.tabs.remove`
+  â€¢ download in background â†’ `keepAlive`, `hideDownloadUi`, `downloadOne`
+  â€¢ allowed files `.pdf/.ppt/.pptx/.pps/.ppsx/odp` + Google Slides â†’ `ALLOWED_EXT`, `kind`
+  â€¢ Google Drive URL â†’ `urlFor`
+  â€¢ app `/course`, `/file`, `/progress`, `/known`, `/lookup`, `/report` â†’ `app`
+  â€¢ local app `http://127.0.0.1:47831` â†’ `APP`
+
+classroom_extension/content.js
+  Classroom page content scriptà¥¤
+  Classroom home/course-à¦ injected buttons, scan rows, file/material links,
+  course info collectionà¥¤
+
+  à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡:
+  â€¢ **Import to Slide Diction** button â†’ `Slide Diction-course`, `startImport`
+  â€¢ **Add to Slide Diction** â†’ `sendFiles`, `decorateFiles`
+  â€¢ **Add all files in this material to Slide Diction** â†’ `Slide Diction-all`
+  â€¢ **Import all courses** â†’ `ensureChip`
+  â€¢ Classwork/Stream scan â†’ `runCrawl`, `scrollAll`, `expandRows`, `collect`
+  â€¢ Drive/Slides link parsing â†’ `parse`
+  â€¢ allowed file types â†’ `ALLOWED`
+  â€¢ course name/faculty/photo â†’ `courseInfo`, `photoOf`, `headerTexts`
+  â€¢ progress in Classroom â†’ `setPill`, `updateChipNote`, `updateClsProgress`
+  â€¢ `chrome.runtime.sendMessage`
+
+classroom_extension/content.css
+  Injected buttons/progress bar CSSà¥¤ label/color/spinner à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦à¦Ÿà¦¾à¥¤
+
+classroom_extension/page_visible.js
+  (v3 à¦¥à§‡à¦•à§‡ REMOVED â€” multi-download crawl à¦†à¦° à¦¨à§‡à¦‡, à¦¤à¦¾à¦‡ background-tab helper à¦²à¦¾à¦—à§‡ à¦¨à¦¾à¥¤)
+
+â˜…â˜…â˜… v3 SINGLE-FILE HYBRID (à¦¨à¦¤à§à¦¨ à¦¸à¦¿à¦¦à§à¦§à¦¾à¦¨à§à¦¤ â€” à¦‰à¦ªà¦°à§‡à¦° à¦ªà§à¦°à¦¨à§‹ crawl/import-all à¦…à¦‚à¦¶ à¦¬à¦¾à¦¤à¦¿à¦²) â˜…â˜…â˜…
+  â€¢ à¦à¦•à§à¦¸à¦Ÿà§‡à¦¨à¦¶à¦¨ à¦¶à§à¦§à§ ONE file download à¦•à¦°à§‡, à¦‡à¦‰à¦œà¦¾à¦°à§‡à¦° à¦ªà¦›à¦¨à§à¦¦à¦®à¦¤à§‹ (multi-download à¦¨à§‡à¦‡)à¥¤
+  â€¢ App à¦–à§‹à¦²à¦¾ à¦†à¦›à§‡ à¦•à¦¿ à¦¨à¦¾: extension background `GET 127.0.0.1:47831/state` à¦•à¦°à§‡
+    (background.js â†’ `app("/state")`, `downloadSingle`)à¥¤ à¦‰à¦¤à§à¦¤à¦° à¦ªà§‡à¦²à§‡ app OPEN,
+    à¦¨à¦¾ à¦ªà§‡à¦²à§‡ CLOSEDà¥¤ content.js-à¦à¦° chip-à¦à¦“ à¦à¦‡ status à¦¦à§‡à¦–à¦¾à¦¯à¦¼à¥¤
+  â€¢ App OPEN: `POST /course` (à¦•à¦¾à¦°à§à¦¡ à¦¤à§ˆà¦°à¦¿ + known[] à¦«à§‡à¦°à¦¤ â€” à¦†à¦—à§‡à¦° à¦«à¦¾à¦‡à¦² à¦†à¦¬à¦¾à¦° à¦¨à¦¾à¦®à§‡ à¦¨à¦¾),
+    à¦¤à¦¾à¦°à¦ªà¦° silent `POST /file`; à¦¬à§à¦¯à¦°à§à¦¥ à¦¹à¦²à§‡ tagged browser download
+    `Slide Diction - à¦¨à¦¾à¦® [cls-id] [clsk-key] [sec-stream|classwork].ext` Downloads-à¦à¥¤
+  â€¢ App CLOSED: Smart Package .zip (background.js â†’ `smartPackageDownload`,
+    `buildZip`) = lesson file + class-info.json (courseKey/name/section/faculty/driveId)
+    + faculty-image.jpgà¥¤ Slide Diction à¦ªà¦°à§‡ zip à¦Ÿà¦¾ Downloads à¦¥à§‡à¦•à§‡ auto-import à¦•à¦°à§‡
+    (Slide Diction.py â†’ `_classroom_zip_jobs`, `classroom_import_smart_package`,
+    `_smart_package_read`) à¦…à¦¥à¦¬à¦¾ à¦•à§‹à¦°à§à¦¸ à¦•à¦¾à¦°à§à¦¡à§‡à¦° à¦­à¦¿à¦¤à¦°à§‡ "â¬† Upload PDF here" à¦¦à¦¿à¦¯à¦¼à§‡à¥¤
+  â€¢ Manual random upload: à¦•à§‹à¦°à§à¦¸ à¦•à¦¾à¦°à§à¦¡à§‡à¦° à¦­à¦¿à¦¤à¦°à§‡ "â¬† Upload PDF here" à¦¬à¦¾à¦Ÿà¦¨
+    (english.html â†’ `uploadPdfHere`) â†’ Slide Diction.py Bridge.importManualToCourseà¥¤
+    à¦¯à§‡à¦•à§‹à¦¨à§‹ à¦¨à¦¾à¦®à§‡à¦° PDF (tag à¦›à¦¾à¦¡à¦¼à¦¾à¦“) à¦“à¦‡ à¦•à¦¾à¦°à§à¦¡à§‡ copy à¦¹à¦¯à¦¼à§‡ à¦¯à§‹à¦— à¦¹à¦¯à¦¼; zip à¦¹à¦²à§‡ à¦‰à¦ªà¦°à§‡à¦°
+    Smart Package à¦¨à¦¿à¦¯à¦¼à¦®; tag-à¦“à¦¯à¦¼à¦¾à¦²à¦¾ à¦«à¦¾à¦‡à¦²à§‡ [clsk-] à¦…à¦¨à§à¦¯à¦¾à¦¯à¦¼à§€ à¦¨à¦¿à¦œà§‡à¦° à¦•à§‹à¦°à§à¦¸à§‡ à¦¯à¦¾à¦¯à¦¼à¥¤
+  â€¢ Home card pill (v3.1-à¦ à¦«à¦¿à¦°à¦¿à¦¯à¦¼à§‡ à¦†à¦¨à¦¾): à¦•à¦¾à¦°à§à¦¡à§‡à¦° status à¦¦à§‡à¦–à¦¾à¦¯à¦¼ â€”
+    "N saved" (âœ“) / "Add course" / "Smart Package"
+    (content.js â†’ `decorateHome`/`ensurePill`/`refreshPill`, background-à¦à¦°
+    `lookup`+`known` à¦®à§‡à¦¸à§‡à¦œ â†’ Slide Diction.py `/lookup`, `cls_known_ids`)à¥¤
+    à¦•à§à¦²à¦¿à¦• à¦•à¦°à¦²à§‡ à¦†à¦¬à¦¾à¦° check à¦•à¦°à§‡, app à¦–à§‹à¦²à¦¾ à¦¥à¦¾à¦•à¦²à§‡ à¦•à¦¾à¦°à§à¦¡à¦“ à¦¤à§ˆà¦°à¦¿ à¦•à¦°à§‡à¥¤
+  â€¢ Stream/Classwork: filename-à¦à¦° `[sec-..]` tag (Slide Diction.py SEC_TAG_RE,
+    _ExtPingHandler._receive_file, _classroom_jobs)à¥¤
+  â€¢ AUTO-ADD: "+ Add course" à¦¨à¦¾ à¦šà¦¾à¦ªà¦²à§‡à¦“ Download à¦•à§à¦²à¦¿à¦•à§‡à¦‡ background.js
+    `downloadSingle` à¦†à¦—à§‡ `/course` register à¦•à¦°à§‡ (app à¦–à§‹à¦²à¦¾ à¦¥à¦¾à¦•à¦²à§‡ à¦•à¦¾à¦°à§à¦¡ à¦…à¦Ÿà§‹-à¦¤à§ˆà¦°à¦¿);
+    register à¦¬à§à¦¯à¦°à§à¦¥ à¦¹à¦²à§‡ Smart Package fallback (class-info.json-à¦à¦° key à¦¦à¦¿à¦¯à¦¼à§‡ import-à¦ à¦•à¦¾à¦°à§à¦¡ à¦¤à§ˆà¦°à¦¿)à¥¤
+  â€¢ Icon à¦¬à¦¾à¦°à¦¬à¦¾à¦° à¦¹à¦¾à¦°à¦¾à¦¨à§‹ fix: content.js-à¦ dataset marker à¦†à¦° skip-condition à¦¨à¦¯à¦¼ â€”
+    à¦¬à¦¾à¦Ÿà¦¨ à¦†à¦¸à¦²à§‡à¦‡ à¦†à¦›à§‡ à¦•à¦¿ à¦¨à¦¾ à¦¦à§‡à¦–à§‡ à¦†à¦¬à¦¾à¦° à¦†à¦à¦•à§‡ + 3s sweep (`decorateFiles`, `decorateHome`)à¥¤
+    Classroom re-render/recycle à¦•à¦°à¦¾ row-à¦¤à§‡ à¦¬à¦¾à¦Ÿà¦¨ à¦®à§à¦›à§‡ à¦—à§‡à¦²à§‡à¦“ à¦«à¦¿à¦°à§‡ à¦†à¦¸à§‡à¥¤
+  â€¢ Wrong-course fix: à¦…à¦œà¦¾à¦¨à¦¾ `[clsk-..]` à¦Ÿà§à¦¯à¦¾à¦—à§‡à¦° à¦«à¦¾à¦‡à¦² à¦•à¦–à¦¨à§‹ à¦…à¦¨à§à¦¯ à¦•à§‹à¦°à§à¦¸à§‡ guess à¦•à¦°à§‡ à¦¨à¦¾
+    (Slide Diction.py `_classroom_jobs`); armed-course fallback à¦¶à§à¦§à§ tag-à¦›à¦¾à¦¡à¦¼à¦¾ à¦«à¦¾à¦‡à¦²à§‡à¦° à¦œà¦¨à§à¦¯ + 1 à¦˜à¦£à§à¦Ÿà¦¾ expiryà¥¤
+  â€¢ Tick à¦¸à¦¤à§à¦¯à¦¤à¦¾: `cls_known_ids` à¦à¦–à¦¨ index-à¦à¦° à¦«à¦¾à¦‡à¦² à¦¡à¦¿à¦¸à§à¦•à§‡ à¦†à¦¸à¦²à§‡à¦‡ à¦†à¦›à§‡ à¦•à¦¿ à¦¨à¦¾ à¦¯à¦¾à¦šà¦¾à¦‡ à¦•à¦°à§‡
+    (`_cls_lesson_exists`: stored path, à¦¨à¦‡à¦²à§‡ lessonId glob) â€” à¦¡à¦¿à¦²à¦¿à¦Ÿ/reinstall à¦¹à¦²à§‡ tick à¦“à¦ à§‡ à¦¨à¦¾à¥¤
+    Extension app-offline à¦¹à¦²à§‡ à¦¸à¦¬ tick à¦¸à¦°à¦¿à¦¯à¦¼à§‡ download icon à¦¦à§‡à¦–à¦¾à¦¯à¦¼ (content.js refreshKnown)à¥¤
+  â€¢ à¦¬à¦¾à¦Ÿà¦¨ à¦šà¦²à¦®à¦¾à¦¨: content.js busy à¦…à¦¬à¦¸à§à¦¥à¦¾à¦¯à¦¼ spinner (content.css `.spin`), à¦¶à§‡à¦·à§‡ blue tickà¥¤
+    Classroom-à¦ Slide Diction à¦¬à§à¦°à§à¦¯à¦¾à¦¨à§à¦¡à¦¿à¦‚: chip-à¦à¦° `.logo` à¦¬à§à¦¯à¦¾à¦œà¥¤
+  â€¢ Topic à¦—à§à¦°à§à¦ªà¦¿à¦‚ (dropdown à¦›à¦¾à¦¡à¦¼à¦¾): extension topic heading scrape à¦•à¦°à§‡ `[topic-..]` à¦Ÿà§à¦¯à¦¾à¦—à§‡ à¦ªà¦¾à¦ à¦¾à¦¯à¦¼
+    (background.js cleanTopic, Slide Diction.py TOPIC_TAG_RE); english.html `groupByTopic`
+    topic heading row + cards à¦¦à§‡à¦–à¦¾à¦¯à¦¼, à¦¶à§‡à¦·à§‡ à¦¡à¦¾à¦‰à¦¨à¦²à§‹à¦¡ à¦•à¦°à¦¾ à¦ªà§à¦°à¦¥à¦®à§‡ à¦†à¦¸à§‡ (newestFirst)à¥¤
+  â€¢ "Download all in this topic" (content.js decorateTopics, background.js downloadTopic):
+    Classwork topic heading-à¦à¦° à¦¨à¦¿à¦šà§‡ à¦¬à¦¾à¦Ÿà¦¨; à¦“à¦‡ topic-à¦à¦° à¦«à¦¾à¦‡à¦²à¦—à§à¦²à§‹ à¦à¦•à¦Ÿà¦¾à¦° à¦ªà¦° à¦à¦•à¦Ÿà¦¾ (single queue)
+    à¦¡à¦¾à¦‰à¦¨à¦²à§‹à¦¡, progress à¦¬à¦¾à¦Ÿà¦¨à§‡ à¦¦à§‡à¦–à¦¾à¦¯à¦¼, known à¦«à¦¾à¦‡à¦² skipà¥¤
+    v3.1: à¦¬à¦¾à¦Ÿà¦¨ à¦¶à§à¦§à§ topic-à¦à¦° dropdown EXPANDED/opened à¦…à¦¬à¦¸à§à¦¥à¦¾à¦¯à¦¼ à¦¦à§‡à¦–à¦¾à¦¯à¦¼
+    (`topicExpanded`: aria-expanded à¦¥à¦¾à¦•à¦²à§‡ à¦¸à§‡à¦Ÿà¦¾, à¦¨à¦‡à¦²à§‡ visible à¦«à¦¾à¦‡à¦² à¦†à¦›à§‡ à¦•à¦¿ à¦¨à¦¾);
+    collapse à¦•à¦°à¦²à§‡ à¦¬à¦¾à¦Ÿà¦¨ à¦¸à¦°à§‡ à¦¯à¦¾à¦¯à¦¼ (busy download à¦šà¦²à¦²à§‡ à¦¥à¦¾à¦•à§‡)à¥¤
+  â€¢ Home banner + pulsing chip (v3.1): Classroom home-à¦ à¦‰à¦ªà¦°à§‡ à¦¨à§€à¦² Slide Diction à¦¬à§à¦¯à¦¾à¦¨à¦¾à¦°
+    (content.js `ensureBanner`, content.css `.Slide Diction-banner`, Ã— à¦¦à¦¿à¦¯à¦¼à§‡ à¦¬à¦¨à§à¦§ à¦•à¦°à¦¾ à¦¯à¦¾à¦¯à¦¼);
+    à¦¸à¦¬ à¦ªà§‡à¦œà§‡ à¦¨à¦¿à¦šà§‡à¦° chip-à¦à¦° logo/dot pulse à¦•à¦°à§‡ (content.css `Slide Diction-pulse`)à¥¤
+  â€¢ (à¦†à¦—à§‡à¦° most-recent-first à¦•à§‹à¦°à§à¦¸ sort à¦¬à¦¾à¦¤à¦¿à¦² â€” à¦à¦–à¦¨ serial/add-order, à¦¨à¦¿à¦šà§‡ à¦¦à§‡à¦–à§à¦¨à¥¤)
+  â€¢ Startup baseline (Slide Diction.py MainWindow init): app à¦–à§‹à¦²à¦¾à¦° à¦¸à¦®à¦¯à¦¼ Downloads-à¦
+    à¦†à¦—à§‡à¦‡ à¦¥à¦¾à¦•à¦¾ à¦«à¦¾à¦‡à¦² classroom_baseline-à¦ à¦°à¦¾à¦–à¦¾ à¦¹à¦¯à¦¼ â€” à¦ªà§à¦°à¦¨à§‹ leftover tagged à¦«à¦¾à¦‡à¦²/
+    Smart Package à¦†à¦° à¦¨à¦¿à¦œà§‡ à¦¥à§‡à¦•à§‡ import à¦¹à¦¯à¦¼à§‡ à¦•à§‹à¦°à§à¦¸ à¦•à¦¾à¦°à§à¦¡ à¦¬à¦¾à¦¨à¦¾à¦¯à¦¼ à¦¨à¦¾à¥¤ à¦¶à§à¦§à§ app
+    à¦–à§‹à¦²à¦¾à¦° à¦ªà¦°à§‡ à¦†à¦¸à¦¾ download auto-import à¦¹à¦¯à¦¼; à¦ªà§à¦°à¦¨à§‹ à¦«à¦¾à¦‡à¦² "Upload PDF here" à¦¦à¦¿à¦¯à¦¼à§‡
+    à¦‡à¦šà§à¦›à§‡à¦®à¦¤à§‹ à¦¯à§‹à¦— à¦•à¦°à¦¾ à¦¯à¦¾à¦¯à¦¼à¥¤ Pill/download à¦•à§à¦²à¦¿à¦• à¦¸à¦¬à¦¸à¦®à¦¯à¦¼ à¦¶à§à¦§à§ à¦“à¦‡ à¦•à§‹à¦°à§à¦¸à¦Ÿà¦¾à¦‡ register à¦•à¦°à§‡à¥¤
+  â€¢ Download-all à¦¬à¦¾à¦Ÿà¦¨à§‡à¦° à¦…à¦¬à¦¸à§à¦¥à¦¾à¦¨ (content.js decorateTopics): à¦¬à¦¾à¦Ÿà¦¨ à¦à¦–à¦¨ opened
+    topic dropdown-à¦à¦° à¦­à¦¿à¦¤à¦°à§‡, à¦“à¦‡ topic-à¦à¦° à¦ªà§à¦°à¦¥à¦® à¦«à¦¾à¦‡à¦² à¦•à¦¾à¦°à§à¦¡à§‡à¦° à¦ à¦¿à¦• à¦†à¦—à§‡
+    (`firstCard.before(b)`); heading-à¦à¦° à¦ªà¦°à§‡ à¦¨à¦¯à¦¼à¥¤ Topic collapse à¦•à¦°à¦²à§‡ à¦¸à¦°à¦¿à¦¯à¦¼à§‡ à¦¯à¦¾à¦¯à¦¼à¥¤
+    v3.2: à¦¬à¦¾à¦Ÿà¦¨ à¦¡à¦¾à¦¨à¦¦à¦¿à¦•à§‡ (opposite side â€” float/align-end) + Classroom Material
+    outlined-button à¦¸à§à¦Ÿà¦¾à¦‡à¦² (content.css `.Slide Diction-topic-all`: à¦¸à¦¾à¦¦à¦¾ à¦ªà§ƒà¦·à§à¦ ,
+    1px #c4c7c5 à¦¬à¦°à§à¦¡à¦¾à¦°, #0b57d0 à¦Ÿà§‡à¦•à§à¦¸à¦Ÿ, 20px radius, Roboto 14px)à¥¤
+  â€¢ à¦•à§‹à¦¨ dropdown à¦¥à§‡à¦•à§‡ à¦«à¦¾à¦‡à¦² à¦à¦¸à§‡à¦›à§‡: content.js `headingForElement` â€” DOM container
+    à¦¦à¦¿à¦¯à¦¼à§‡ topic à¦¨à¦¿à¦°à§à¦§à¦¾à¦°à¦£ (à¦¦à§‚à¦°à¦¤à§à¦¬ à¦¨à¦¯à¦¼; à¦ªà§à¦°à¦¨à§‹ 1600px à¦¸à§€à¦®à¦¾ à¦¬à¦¾à¦¦), single download-à¦“
+    (`topicOf`) à¦à¦–à¦¨ à¦à¦•à¦‡ à¦¨à¦¿à¦¯à¦¼à¦®à§‡ [topic-..] à¦Ÿà§à¦¯à¦¾à¦— à¦ªà¦¾à¦¯à¦¼; Slide Diction-à¦¤à§‡ topic header-à¦à¦°
+    à¦¨à¦¿à¦šà§‡ group à¦¹à¦¯à¦¼ (english.html groupByTopic)à¥¤
+  â€¢ Download-all count à¦¸à§à¦¥à¦¿à¦° à¦•à¦°à¦¾: `itemsUnderTopic` à¦à¦–à¦¨ structural à¦®à¦¾à¦²à¦¿à¦•à¦¾à¦¨à¦¾ à¦¦à¦¿à¦¯à¦¼à§‡
+    à¦—à§‹à¦¨à§‡ (heading rect range à¦¨à¦¯à¦¼) + `topicCountMax` sticky-max â€” virtualized
+    list-à¦ scroll à¦•à¦°à¦²à§‡à¦“ count 9/10 à¦“à¦ à¦¾à¦¨à¦¾à¦®à¦¾ à¦•à¦°à§‡ à¦¨à¦¾, collapse-à¦ resetà¥¤
+  â€¢ Home pill à¦¥à§‡à¦•à§‡ "Slide Diction" à¦¨à¦¾à¦® à¦¬à¦¾à¦¦ (content.js pillText): à¦›à§‹à¦Ÿ à¦²à§‡à¦¬à§‡à¦² â€”
+    "Add course" / "N saved" / "Smart Package" (tooltip-à¦ à¦¨à¦¾à¦® à¦¥à¦¾à¦•à§‡)à¥¤
+  â€¢ à¦•à§‹à¦°à§à¦¸ serial order-à¦ à¦«à§‡à¦°à¦¤ (english.html renderCourses): most-recent-first
+    sort à¦¬à¦¾à¦¦ â€” à¦¯à§‡ à¦•à§‹à¦°à§à¦¸ à¦†à¦—à§‡ à¦¯à§‹à¦— à¦¹à¦¬à§‡ à¦¸à§‡ à¦†à¦—à§‡à¦‡ à¦¥à¦¾à¦•à¦¬à§‡, à¦ªà¦°à§‡ à¦¯à§‹à¦— à¦¹à¦“à¦¯à¦¼à¦¾à¦—à§à¦²à§‹ à¦¶à§‡à¦·à§‡à¥¤
+  â€¢ Smart Package à¦¬à¦¾à¦¦ (v3.2): app à¦¬à¦¨à§à¦§ à¦¥à¦¾à¦•à¦²à§‡ extension à¦†à¦° .zip à¦¬à¦¾à¦¨à¦¾à¦¯à¦¼ à¦¨à¦¾ â€”
+    background.js downloadSingle/downloadTopic à¦¸à¦°à¦¾à¦¸à¦°à¦¿
+    "Slide Diction not opened. Open the Slide Diction app first..." à¦«à§‡à¦°à¦¤ à¦¦à§‡à¦¯à¦¼;
+    content.js à¦¸à§‡à¦Ÿà¦¾ toast (`.Slide Diction-toast`, notifyUser) + à¦¬à¦¾à¦Ÿà¦¨à§‡à¦° à¦²à§‡à¦¬à§‡à¦²à§‡ à¦¦à§‡à¦–à¦¾à¦¯à¦¼à¥¤
+    Pill-à¦ "Not opened", chip-à¦ "Slide Diction not opened â€” open Slide Diction first"à¥¤
+    à¦ªà§à¦°à¦¨à§‹ .zip à¦¥à¦¾à¦•à¦²à§‡ Slide Diction-à¦¤à§‡ Upload à¦¦à¦¿à¦¯à¦¼à§‡ à¦à¦–à¦¨à§‹ import à¦•à¦°à¦¾ à¦¯à¦¾à¦¯à¦¼ (writer à¦°à§‡à¦–à§‡ à¦¦à§‡à¦“à¦¯à¦¼à¦¾)à¥¤
+  â€¢ Download-all à¦…à¦¬à¦¸à§à¦¥à¦¾à¦¨ v3.2: float/right à¦¬à¦¾à¦¦ â€” à¦¬à¦¾à¦Ÿà¦¨ à¦à¦–à¦¨ topic heading ROW-à¦à¦°
+    à¦ à¦¿à¦• à¦¨à¦¿à¦šà§‡ à¦¨à¦¿à¦œà§‡à¦° à¦²à¦¾à¦‡à¦¨à§‡ (`headingRow` + `row.after(b)`, content.css float à¦¨à§‡à¦‡),
+    Classroom-à¦à¦° à¦«à¦¾à¦‡à¦² à¦•à¦¾à¦°à§à¦¡à§‡à¦° layout à¦¨à¦·à§à¦Ÿ à¦•à¦°à§‡ à¦¨à¦¾à¥¤ à¦¸à¦¬ à¦¬à¦¾à¦Ÿà¦¨ à¦à¦•à¦Ÿà§ à¦¬à¦¡à¦¼ à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡
+    (pill 38px, topic-all 44px/15px, per-file 38px)à¥¤
+    v3.3: à¦¬à¦¾à¦Ÿà¦¨ à¦à¦–à¦¨ dropdown-à¦à¦° à¦Ÿà§‡à¦•à§à¦¸à¦Ÿ à¦¶à§‡à¦· à¦¹à¦“à¦¯à¦¼à¦¾à¦° à¦œà¦¾à¦¯à¦¼à¦—à¦¾à¦¯à¦¼ â€” heading element-à¦à¦°
+    à¦ à¦¿à¦• à¦ªà¦°à§‡ à¦à¦•à¦‡ à¦²à¦¾à¦‡à¦¨à§‡ (`h.el.after(b)`), standard Material 3 filled-tonal
+    à¦¡à¦¿à¦œà¦¾à¦‡à¦¨à§‡ à¦¬à¦¡à¦¼ à¦•à¦°à§‡ (48px, 16px Roboto, #e8f0fe/#0b57d0, content.css)à¥¤
+  â€¢ "0 saved" bug fix: pill à¦à¦–à¦¨ count>0 à¦¹à¦²à§‡à¦‡ à¦¶à§à¦§à§ "N saved" à¦¦à§‡à¦–à¦¾à¦¯à¦¼ (content.js
+    pillText) â€” à¦–à¦¾à¦²à¦¿/à¦¨à¦¾-à¦¯à§‹à¦—-à¦•à¦°à¦¾ à¦•à§‹à¦°à§à¦¸à§‡ "Add course"à¥¤ à¦†à¦¸à¦² à¦•à¦¾à¦°à¦£: deleteCourseFolder
+    classroom_index à¦ªà¦°à¦¿à¦·à§à¦•à¦¾à¦° à¦•à¦°à¦¤ à¦¨à¦¾, à¦¤à¦¾à¦‡ à¦¡à¦¿à¦²à¦¿à¦Ÿ à¦•à¦°à¦¾ à¦•à¦¾à¦°à§à¦¡à¦“ /lookup-à¦ found à¦¹à¦¤;
+    à¦à¦–à¦¨ à¦¡à¦¿à¦²à¦¿à¦Ÿà§‡ à¦“à¦‡ courseId-à¦à¦° index entry à¦®à§à¦›à§‡ à¦¯à¦¾à¦¯à¦¼ (Slide Diction.py)à¥¤
+  â€¢ ANY file: Docs/Sheets/Slides -> PDF export; Drive à¦«à¦¾à¦‡à¦² à¦¯à§‡à¦•à§‹à¦¨à§‹ type à¦¹à§à¦¬à¦¹à§
+    (background.js urlFor/classifyFile MIME_EXT; Slide Diction.py import_classroom_file
+    non-pdf/presentation à¦¹à¦²à§‡ as-is copy, _receive_file à¦¯à§‡à¦•à§‹à¦¨à§‹ ext, _classroom_jobs à¦¯à§‡à¦•à§‹à¦¨à§‹ ext)à¥¤
+
+classroom_extension/icons/
+  Extension icons (`icon16`, `icon32`, `icon48`, `icon128`)à¥¤
+  `manifest.json`-à¦à¦° icon paths-à¦“ à¦®à¦¿à¦²à¦¤à§‡ à¦¹à¦¬à§‡à¥¤
+
+classroom_extension/popup.html + popup.js  (v3 à¦¨à¦¤à§à¦¨)
+  Toolbar popup: Slide Diction à¦–à§‹à¦²à¦¾ à¦†à¦›à§‡ à¦•à¦¿ à¦¨à¦¾ à¦¦à§‡à¦–à¦¾à¦¯à¦¼ + Classroom à¦–à§‹à¦²à¦¾à¦° à¦¬à¦¾à¦Ÿà¦¨à¥¤
+
+==================================================
+Translation engine
+==================================================
+
+translation_engine/Slide Diction_translate.py
+  à¦†à¦ªà¦¨à¦¾à¦° offline English â†’ Bangla PDF translation engineà¥¤
+  à¦†à¦—à§‡à¦° translator-main à¦¸à¦°à¦¿à¦¯à¦¼à§‡ à¦à¦Ÿà¦¾ à¦œà§à¦¡à¦¼à§‡ à¦¦à§‡à¦“à¦¯à¦¼à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤
+
+  à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡:
+  â€¢ translation quality â†’ `Engine`, `translate_texts`, `protect`, `restore`
+  â€¢ sentence splitting â†’ `_SENT`, `_split_long_text`
+  â€¢ **10-page batches** â†’ `batch_size = 10`, `translate_pdf`
+  â€¢ checkpoint/cache commit â†’ `checkpoint_dir`, `Cache`, `cache.commit`
+  â€¢ inference batch `batch=4`, `beam=4`, `max_decoding_length`, `repetition_penalty`
+  â€¢ NLLB model size `600M`/`1.3B`, `MODELS`
+  â€¢ model download path `MODELS_DIR`, `ensure_model`, `ensure_model(size)`
+  â€¢ model names/repo â†’ `facebook/nllb-200-distilled-600M`, CT2 repos
+  â€¢ fonts â†’ `FONTS_DIR`, `ensure_fonts`, `HindSiliguri`, `FONT_CSS`
+  â€¢ OCR scanned pages â†’ `ocr_units`, `scanned`, `ocr="auto/off/force"`, `RapidOCR`
+  â€¢ inpainting scanned pages â†’ `_make_clean_background`, `cv2.inpaint`
+  â€¢ transparent redaction â†’ `add_redact_annot`, `apply_redactions`
+  â€¢ table/formula protection â†’ `_remove_table_units`, `_is_math_or_formula`
+  â€¢ bullet/list restore â†’ `_BULLET`, `_BULLET_CHARS`
+  â€¢ continuation pages â†’ `render_page`, `render_continuations`, `MIN_SOURCE_SCALE`
+  â€¢ output `Slide Diction_*.pdf` â†’ `OUT_PREFIX`, `output_name`
+  â€¢ glossary â†’ `Glossary`, `DEFAULT_GLOSSARY`
+  â€¢ translation cache SQLite â†’ `Cache`, `CACHE_DB`, `translation_engine\cache`
+  â€¢ progress callback â†’ `progress`, `on_page`, `should_stop`
+  â€¢ PPTX â†’ PDF â†’ `pptx_to_pdf`, LibreOffice `soffice`
+  â€¢ Bangla digits â†’ `bn_digits`, `_BN_DIGITS`
+  â€¢ **NLLB model directory `translation_engine\models` à¦à¦–à¦¨ à¦¨à§‡à¦‡**; `ensure_model`
+    à¦¨à¦¾ à¦ªà§‡à¦²à§‡ download à¦•à¦°à¦¬à§‡à¥¤
+
+translation_engine/glossary.csv
+  Glossaryà¥¤ `english,bangla`; bangla empty à¦¹à¦²à§‡ English à¦°à¦¾à¦–à§‡à¥¤
+  à¦•à§‹à¦¨ à¦¶à¦¬à§à¦¦ English/à¦¬à¦¾à¦‚à¦²à¦¾à¦¯à¦¼ à¦•à§€à¦­à¦¾à¦¬à§‡ translate à¦¹à¦¬à§‡ à¦¸à§‡à¦Ÿà¦¾ à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦à¦Ÿà¦¾à¥¤
+  app-à¦à¦° Tools glossary à¦†à¦²à¦¾à¦¦à¦¾ `%APPDATA%\Slide Diction\glossary.txt`à¥¤
+
+translation_engine/fonts/
+  Bangla fonts (`HindSiliguri-Regular.ttf`, `HindSiliguri-Bold.ttf`)à¥¤
+  translated PDF font output à¦¬à¦¦à¦²à¦¾à¦¤à§‡ font file / `FONT_CSS` / `ensure_fonts`à¥¤
+
+translation_engine/cache/
+  `translations.sqlite` translation cache folderà¥¤
+  translation cache à¦®à§à¦›à¦¤à§‡ à¦à¦‡ folder-à¦à¦° contents à¦®à§à¦›à¦²à§‡à¦‡ à¦¹à¦¬à§‡; **NLLB model à¦¨à¦¯à¦¼**à¥¤
+
+translation_engine/models/  [à¦¸à¦°à¦¾à¦¨à§‹ à¦¹à¦¯à¦¼à§‡à¦›à§‡]
+  NLLB model/tokenizer à¦°à¦¾à¦–à¦¾à¦° default folderà¥¤ à¦à¦–à¦¨ `E:\Slide Diction` copy-à¦¤à§‡ à¦¨à§‡à¦‡à¥¤
+  `nllb-600M-ct2`, `nllb-600M-tokenizer`; `model.bin`,
+  `sentencepiece.bpe.model`à¥¤ `ensure_model()` à¦¨à¦¾ à¦ªà§‡à¦²à§‡ download à¦•à¦°à¦¬à§‡à¥¤
+  model à¦°à¦¾à¦–à¦¤à§‡/à¦¬à¦¦à¦²à¦¾à¦¤à§‡ `MODELS_DIR`, `MODELS`, `ensure_model` à¦¦à§‡à¦–à§à¦¨à¥¤
+
+==================================================
+requirements.txt
+  Python packagesà¥¤ PySide6, PyMuPDF, python-pptx, Pillow, gTTS, pygame,
+  pywinauto, fonttools + `numpy`, `opencv-python-headless`, `ctranslate2`,
+  `transformers`, `sentencepiece`, `huggingface_hub`, `rapidocr-onnxruntime`à¥¤
+  dependency à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦à¦Ÿà¦¾ à¦–à§à¦²à¦¬à§‡à¦¨à¥¤ Node.js à¦†à¦° à¦¦à¦°à¦•à¦¾à¦° à¦¨à§‡à¦‡à¥¤
+  LibreOffice `soffice` à¦†à¦²à¦¾à¦¦à¦¾; PPTXâ†’PDF-à¦à¦° à¦œà¦¨à§à¦¯ à¦¦à¦°à¦•à¦¾à¦°à¥¤
+
+==================================================
+App data / reset (software à¦¨à¦¯à¦¼)
+==================================================
+
+%APPDATA%\Slide Diction\
+  Windows app dataà¥¤ `C:\Users\shoad\AppData\Roaming\Slide Diction`à¥¤
+  onboarding/name/language/courses/classroom info/WebEngine/logs à¦à¦–à¦¾à¦¨à§‡à¥¤
+
+%APPDATA%\Slide Diction\web_profile\storage\Local Storage\leveldb\
+  `onboardingDone`, `userName`, `userLanguage`, `userCourses`, `pendingLessons`à¥¤
+  à¦¦à§à¦¬à¦¿à¦¤à§€à¦¯à¦¼à¦¬à¦¾à¦° app à¦šà¦²à§‡ name à¦†à¦° à¦¨à¦¾ à¦šà¦¾à¦‡à¦²à§‡ à¦à¦–à¦¾à¦¨à§‡à¦° localStorage check à¦•à¦°à§à¦¨à¥¤
+
+%APPDATA%\Slide Diction\Courses\
+  lessons, original PDFs, translated PDFs, remaining pages, working filesà¥¤
+
+%APPDATA%\Slide Diction\CourseImages\
+  course/faculty imagesà¥¤
+
+%APPDATA%\Slide Diction\logs\Slide Diction.log
+  log fileà¥¤ problem à¦¦à§‡à¦–à¦¤à§‡ à¦à¦Ÿà¦¾ à¦¦à§‡à¦–à§à¦¨à¥¤
+
+%APPDATA%\Slide Diction\classroom_index.json
+  Classroom course/file mappingà¥¤ `[cls-id]`, `[clsk-key]` matching issue checkà¥¤
+
+%APPDATA%\Slide Diction\classroom_extension_seen.flag
+  extension connected flagà¥¤
+
+%APPDATA%\Slide Diction\Slide Diction Classroom Extension\
+  app-à¦à¦° installed classroom extension copyà¥¤ `Slide DictionFresh\classroom_extension`
+  `E:\Slide Diction\classroom_extension` source-à¦à¦° copyà¥¤ Edge extension reload à¦•à¦°à¦¤à§‡ à¦¹à¦¬à§‡à¥¤
+
+C:\Users\shoad\Downloads\
+  app à¦¯à§‡à¦–à¦¾à¦¨ à¦¥à§‡à¦•à§‡ `Slide Diction...` file target à¦•à¦°à§‡à¥¤
+  Classroom extension à¦à¦–à¦¾à¦¨à§‡ download à¦•à¦°à¦¬à§‡ (`FOLDER=""`, no subfolder)à¥¤
+  `Slide Diction - ... [cls-...] [clsk-...].pdf` à¦¨à¦¾à¦®à¥¤
+  `Slide Diction` prefix à¦›à¦¾à¦¡à¦¼à¦¾ à¦¬à¦¾ `[cls-...]` à¦›à¦¾à¦¡à¦¼à¦¾ Classroom file scan à¦¹à¦¬à§‡ à¦¨à¦¾à¥¤
+
+C:\Users\shoad\Downloads\Slide Diction Classroom\
+  à¦ªà§à¦°à¦¨à§‹ folder; à¦¨à¦¤à§à¦¨ code `CLASSROOM_INBOX = DOWNLOADS` à¦¬à§à¦¯à¦¬à¦¹à¦¾à¦° à¦•à¦°à§‡à¥¤
+  reset script à¦†à¦—à§‡ à¦à¦Ÿà¦¾ à¦®à§à¦›à¦¤, à¦•à¦¿à¦¨à§à¦¤à§ à¦à¦–à¦¨ à¦¨à§‡à¦‡à¥¤
+
+==================================================
+à¦¸à¦‚à¦•à§à¦·à¦¿à¦ªà§à¦¤: à¦•à§€ à¦¬à¦¦à¦²à¦¾à¦¤à§‡ à¦•à§‹à¦¨ à¦«à¦¾à¦‡à¦²
+==================================================
+
+â€¢ app startup â†’ app.py / Slide DictionFresh.bat
+â€¢ main app logic â†’ Slide Diction.py
+â€¢ main UI/onboarding/progress/classroom UI â†’ english.html
+â€¢ Add extension page â†’ add_extension.html
+â€¢ Reader â†’ reader_panel.py
+â€¢ extension permissions â†’ classroom_extension\manifest.json
+â€¢ download/scan/filename â†’ classroom_extension\background.js
+â€¢ injected buttons/scan â†’ classroom_extension\content.js
+â€¢ extension button CSS â†’ classroom_extension\content.css
+â€¢ hidden tab rendering â†’ classroom_extension\page_visible.js
+â€¢ translation engine â†’ translation_engine\Slide Diction_translate.py
+â€¢ glossary â†’ translation_engine\glossary.csv
+â€¢ Bangla fonts â†’ translation_engine\fonts\
+â€¢ translation cache â†’ translation_engine\cache\
+â€¢ NLLB model â†’ translation_engine\models\ (à¦à¦–à¦¨ à¦¨à§‡à¦‡; `ensure_model` download à¦•à¦°à¦¬à§‡)
+â€¢ dependencies â†’ requirements.txt
+â€¢ saved app data â†’ %APPDATA%\Slide Diction\ (software file à¦¨à¦¯à¦¼)
+
+==================================================
+à¦¬à¦¾à¦‚à¦²à¦¾ à¦¨à§‹à¦Ÿ
+==================================================
+
+Software `E:\Slide Diction`-à¦ separate à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤ `Slide DictionFresh` à¦¥à§‡à¦•à§‡ copy à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤
+translation model `translation_engine\models` à¦à¦‡ copy à¦¥à§‡à¦•à§‡ à¦¸à¦°à¦¾à¦¨à§‹ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤
+à¦†à¦—à§‡à¦° merged `translator_main` à¦†à¦° à¦à¦–à¦¾à¦¨à§‡ à¦¨à§‡à¦‡à¥¤ app-à¦à¦° à¦œà¦¨à§à¦¯ `app.py`, `Slide Diction.py`,
+`reader_panel.py`, `english.html`, `add_extension.html`, `classroom_extension\`,
+`translation_engine\`, `requirements.txt`, `Slide DictionFresh.bat` à¦¥à¦¾à¦•à¦¬à§‡à¥¤
+
+app-à¦à¦° saved information software à¦¨à¦¯à¦¼; `%APPDATA%\Slide Diction`à¥¤ reset à¦•à¦°à¦¤à§‡ app à¦¬à¦¨à§à¦§
+à¦•à¦°à§‡ `%APPDATA%\Slide Diction` à¦®à§à¦›à¦²à§‡ à¦¹à¦¬à§‡à¥¤ NLLB model `E:\Slide Diction\translation_engine\models`
+à¦à¦–à¦¨ à¦¨à§‡à¦‡; à¦†à¦¬à¦¾à¦° download à¦à¦¡à¦¼à¦¾à¦¤à§‡ model folder backup à¦°à§‡à¦–à§‡ à¦¦à§‡à¦¬à§‡à¦¨à¥¤
+
+

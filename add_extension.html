@@ -1,0 +1,143 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add the extension â€” Slide Diction</title>
+<!--
+  STANDALONE, EASY-TO-EDIT PAGE for the "Add the extension" first-run option.
+
+  Replaces the old first-run "connect Claude" screen. Edit anything below:
+  headings, text, the list of webstore links, etc. No build step needed.
+
+  â€¢ The links in #storeLinks are placeholders â€” replace them with your real
+    webstore listings once your extension is approved. The extension is NOT on
+    Google Chrome's webstore; listings may differ per store, and the extension
+    ID may differ per webstore (you'll supply the ID; a folder named after that
+    ID is created inside the browser when the user adds the extension).
+  â€¢ Clicking "Add the extension" (and any webstore link) opens Microsoft Edge
+    specifically, even if another browser is the default. Microsoft Edge must
+    be installed. This is app-side wiring; in a plain browser it just opens
+    the link.
+  â€¢ "force continue" lets you continue without adding the extension (for
+    testing). Slide Diction does not require the extension to proceed.
+-->
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:#07080d;color:#f3f5fb;
+    font-family:"Segoe UI","Nirmala UI","Noto Sans Bengali",Arial,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:40px 28px}
+  h1{font-size:26px;font-weight:600;margin:0 0 14px}
+  p{color:#9aa1b8;line-height:1.6}
+  .card{background:#10121a;border:1px solid #262a3a;border-radius:18px;padding:22px;margin-top:18px}
+  ul.storeLinks{list-style:none;padding:0;margin:14px 0 0}
+  ul.storeLinks li{margin:10px 0}
+  a.store{display:block;padding:13px 16px;border:1px solid #262a3a;border-radius:11px;
+    background:#161925;color:#f3f5fb;text-decoration:none;font-weight:600}
+  a.store:hover{border-color:#7c8cff}
+  a.store small{display:block;color:#9aa1b8;font-weight:400;margin-top:4px}
+  .primary{width:100%;margin-top:18px;padding:14px;border:0;border-radius:11px;
+    background:linear-gradient(135deg,#7c8cff,#2dd4bf);color:#06121a;font-weight:700;cursor:pointer}
+  .note{margin-top:22px;padding:14px 16px;border:1px dashed #46506a;border-radius:11px;
+    background:#ffffff08;color:#cbd5e1;font-size:13px}
+  .note b{color:#f3f5fb}
+  .force{margin-top:14px;width:100%;padding:12px;border:1px solid #46506a;border-radius:11px;
+    background:transparent;color:#9aa1b8;cursor:pointer}
+  .force:hover{color:#f3f5fb;border-color:#7c8cff}
+  code{background:#0d0f16;border:1px solid #262a3a;border-radius:6px;padding:1px 6px}
+  .todo{color:#f4d58a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Add the extension</h1>
+  <p>
+    Slide Diction can import your Google Classroom courses through a small browser
+    extension. Add it once to <b>Microsoft Edge</b>, then you're ready.
+    <b>Microsoft Edge must be installed</b>, even if you normally use another
+    browser â€” Slide Diction opens Edge for this step.
+  </p>
+
+  <div class="card">
+    <strong>Get the extension from a webstore</strong>
+    <p style="margin:6px 0 0">Your extension is not on Google Chrome's webstore. Pick a store below; it opens in <b>Microsoft Edge</b>.</p>
+
+    <!-- ===== EDITABLE LINKS =================================================
+         Add your real webstore listings here. These are placeholders.
+         target/url can be anything; clicks are routed to open in Edge.
+    ========================================================================= -->
+    <ul class="storeLinks" id="storeLinks">
+      <li>
+        <a class="store" href="https://example.com/REPLACE_WITH_YOUR_EDGE_ADDONS_LISTING"
+           data-store="Microsoft Edge Add-ons"
+           onclick="event.preventDefault();openInEdge(this.href)">
+          Microsoft Edge Add-ons <span class="todo">(replace link)</span>
+          <small>https://example.com/REPLACE_WITH_YOUR_EDGE_ADDONS_LISTING</small>
+        </a>
+      </li>
+      <li>
+        <a class="store" href="https://example.com/REPLACE_WITH_YOUR_OTHER_WEBSTORE_LISTING"
+           data-store="Other webstore"
+           onclick="event.preventDefault();openInEdge(this.href)">
+          Other webstore <span class="todo">(replace link)</span>
+          <small>https://example.com/REPLACE_WITH_YOUR_OTHER_WEBSTORE_LISTING</small>
+        </a>
+      </li>
+      <!-- Add more <li> entries as you publish to more webstores. -->
+    </ul>
+
+    <button class="primary" onclick="addExtension()">Add the extension</button>
+  </div>
+
+  <div class="note">
+    <b>Note:</b> after you add the extension, your browser creates a folder named
+    after the extension's <b>ID</b>. The ID value will be supplied by you, and it
+    may differ between webstores. Slide Diction checks the connection automatically.
+    <br><br>
+    <b style="display:block;font-size:15px">force continue</b>
+    <button class="force" onclick="forceContinue()">force continue â€” skip for now</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var bridge=null;
+  function resolveBridge(){
+    try{ if(window.parent&&window.parent.bridge){bridge=window.parent.bridge;return;} }catch(e){}
+    if(window.bridge){bridge=window.bridge;return;}
+      // Fallback: set up our own QtWebChannel if this page is loaded standalone.
+      try{
+        if(typeof QWebChannel!=='undefined' && window.qt && window.qt.webChannelTransport){
+          new QWebChannel(window.qt.webChannelTransport,function(ch){ bridge=ch.objects.slidedictionBridge; });
+        }
+      }catch(e){}
+  }
+  resolveBridge();
+  window.addEventListener('load',resolveBridge);
+
+  window.openInEdge=function(url){
+    resolveBridge();
+    if(bridge&&bridge.openInEdge){ bridge.openInEdge(url); return; }
+    window.open(url,'_blank');
+  };
+
+  window.addExtension=function(){
+    // Open Edge on the first real webstore link (or the Edge extensions page).
+    var first=document.querySelector('#storeLinks a.store');
+    var url=first?first.getAttribute('href'):'edge://extensions';
+    window.openInEdge(url);
+  };
+
+  window.forceContinue=function(){
+    // Continue without adding the extension.
+    try{ if(window.parent&&window.parent.finishOnboarding){ window.parent.finishOnboarding(); return; } }catch(e){}
+    // Standalone fallback: just show a continue message.
+    document.body.innerHTML='<p style="padding:40px">Continue â€” Slide Diction is ready.</p>';
+  };
+})();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,26 @@
+﻿# Slide Diction Fresh — single application + bundled offline translation engine
+PySide6>=6.6
+PyMuPDF>=1.24.3
+python-pptx>=1.0
+Pillow>=10.0
+gTTS>=2.5
+pygame>=2.5
+pywinauto>=0.6; platform_system=="Windows"
+fonttools>=4.40
+
+# Bundled translation engine (translation_engine/Slide Diction_translate.py)
+numpy
+opencv-python-headless
+ctranslate2
+transformers
+sentencepiece
+huggingface_hub
+rapidocr-onnxruntime
+
+# Notes:
+# • No Node.js / translator-main anymore — previous merged translator removed.
+# • Offline NLLB model + fonts live under translation_engine/models and
+#   translation_engine/fonts; first run may download them once, then offline.
+# • PPTX input needs LibreOffice (soffice) installed, or export PPTX to PDF.
+
+

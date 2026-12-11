@@ -1,0 +1,9 @@
+{
+  "name": "slidediction",
+  "description": "Slide Diction native messaging host",
+  "path": "slidediction_native_host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://YOUR_EXTENSION_ID_HERE/"
+  ]
+}
