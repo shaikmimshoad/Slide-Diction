@@ -1,0 +1,190 @@
+/* Slide Diction v3 (single-file): per-file Download button, course-card pill, topic button, home banner, status chip */
+.slidediction-dl{all:unset;box-sizing:border-box;position:absolute;top:6px;right:6px;z-index:50;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(255,255,255,.92);color:#111;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.slidediction-dl:hover{background:#fff;outline:2px solid #58cc02}
+.slidediction-dl svg{width:24px;height:24px;pointer-events:none}
+.slidediction-dl[data-state="busy"]{cursor:progress;background:#fff}
+.slidediction-dl[data-state="done"]{background:#58cc02;color:#fff}
+.slidediction-dl[data-state="fail"]{color:#d93025}
+.slidediction-dl .spin,.slidediction-topic-all .spin,.slidediction-course .spin{display:block;width:18px;height:18px;border-radius:50%;border:3px solid rgba(88,204,2,.3);border-top-color:#58cc02;animation:slidediction-spin .7s linear infinite;pointer-events:none}
+@keyframes slidediction-spin{to{transform:rotate(360deg)}}
+.slidediction-dl.is-added{background:#58cc02;color:#fff}
+
+/* ---- course-card Slide Diction pill: status + click re-checks / adds the course ---- */
+.slidediction-course{all:unset;box-sizing:border-box;position:absolute;left:14px;bottom:12px;z-index:60;display:inline-flex;align-items:center;gap:7px;height:38px;max-width:calc(100% - 130px);padding:0 16px 0 12px;border-radius:19px;background:#58cc02;color:#fff;font:600 14px/1 "Google Sans",Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35);white-space:nowrap}
+.slidediction-course:hover{background:#58a700}
+.slidediction-course .i{display:flex;flex:0 0 auto}
+.slidediction-course .i svg{width:18px;height:18px;pointer-events:none}
+.slidediction-course .t{overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.slidediction-course[data-state="busy"]{background:#5f6368;cursor:progress}
+.slidediction-course[data-state="done"]{background:#58a700}
+.slidediction-course[data-state="fail"]{background:#d93025}
+
+/* ---- "Opened X ago" text at top of course card ---- */
+.slidediction-opened-top{padding:6px 12px;margin:0;font-size:12px;color:#5f6368;background:rgba(88,204,2,.08);border-bottom:1px solid rgba(88,204,2,.15);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- "Download all in this topic": Material 3 filled-tonal button on its OWN
+   LINE under the topic heading (the heading's parent is made a flex column
+   by content.js so the button sits below the heading text, not beside it) ---- */
+.slidediction-topic-all{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;width:auto;min-width:220px;margin:0;padding:0 24px;border-radius:24px;background:#e6f9d1;color:#58a700;font:500 16px/1 Roboto,"Google Sans",Arial,sans-serif;cursor:pointer;max-width:100%}
+.slidediction-topic-all:hover{background:#e6f9d1;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
+.slidediction-topic-all:active{background:#bdeb8a}
+.slidediction-topic-all .i{display:flex;flex:0 0 auto;color:inherit}
+.slidediction-topic-all .i svg{width:22px;height:22px;pointer-events:none}
+.slidediction-topic-all .spin{border-color:rgba(88,204,2,.25);border-top-color:#58a700}
+.slidediction-topic-all .t{pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slidediction-topic-all[data-state="busy"]{cursor:progress;background:#e6f9d1}
+.slidediction-topic-all[data-state="done"]{background:#58a700;color:#fff}
+.slidediction-topic-all[data-state="fail"]{background:#f9dedc;color:#b3261e}
+
+/* ---- visible toast/snackbar (e.g. "Slide Diction not opened", "Please open Slide Diction first") ---- */
+.slidediction-toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);z-index:2147483001;max-width:min(92vw,560px);padding:14px 24px;border-radius:12px;background:#323232;color:#fff;font:500 14px/1.4 Roboto,"Google Sans",Arial,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.slidediction-toast.show{opacity:1;transform:translate(-50%,0)}
+.slidediction-toast.error{background:#c62828;box-shadow:0 6px 24px rgba(198,40,40,.4),0 0 0 1px rgba(255,255,255,.12)}
+.slidediction-toast.success{background:linear-gradient(180deg,#61e002,#58cc02);box-shadow:0 6px 24px rgba(88,204,2,.4),0 0 0 1px rgba(255,255,255,.12)}
+.slidediction-toast.info{background:#1b2b34;color:#ffc800}
+
+/* ---- Slide Diction detecting status box (eye-catching, top center, persistent) ---- */
+.slidediction-detecting{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147483002;width:100%;max-width:480px;padding:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease}
+.slidediction-detecting .detecting-inner{display:flex;flex-direction:column;align-items:center;padding:16px 24px;border-radius:0 0 16px 16px;color:#fff;font:500 14px/1.4 Roboto,"Google Sans",Arial,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.3);animation:detecting-slide-in .4s ease-out}
+@keyframes detecting-slide-in{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+.slidediction-detecting .detecting-spinner{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:slidediction-spin .8s linear infinite;margin-bottom:10px}
+.slidediction-detecting .detecting-text{font-size:15px;font-weight:600}
+.slidediction-detecting .detecting-sub{font-size:12px;opacity:.9;margin-top:2px}
+
+/* Connected state - green */
+.slidediction-detecting.connected .detecting-inner{background:linear-gradient(135deg,#58a700 0%,#4caf50 100%);box-shadow:0 4px 24px rgba(46,125,50,.4)}
+.slidediction-detecting.connected .detecting-spinner{display:none}
+
+/* Not running state - red/orange, spinner only while checking */
+.slidediction-detecting.not-running .detecting-inner{background:linear-gradient(135deg,#c62828 0%,#ef5350 100%);box-shadow:0 4px 24px rgba(198,40,40,.4)}
+.slidediction-detecting.not-running .detecting-spinner{display:block}
+
+/* ---- home-page banner: makes Slide Diction unmissable on classroom.google.com ---- */
+.slidediction-banner{box-sizing:border-box;display:flex;align-items:center;gap:14px;margin:14px 16px 4px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,#58cc02,#89e219);color:#fff;font:600 14px/1.45 "Nunito","Google Sans",Roboto,Arial,sans-serif;box-shadow:0 4px 18px rgba(88,204,2,.45);animation:slidediction-banner-in .45s ease-out}
+.slidediction-banner .logo{flex:0 0 auto;font-weight:800;font-size:17px;letter-spacing:.3px;background:#fff;color:#58cc02;border-radius:12px;padding:7px 14px;animation:slidediction-pulse 1.8s ease-in-out infinite}
+.slidediction-banner .msg{flex:1 1 auto}
+.slidediction-banner .x{all:unset;flex:0 0 auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:19px;line-height:1;color:#fff;cursor:pointer}
+.slidediction-banner .x:hover{background:rgba(255,255,255,.25)}
+@keyframes slidediction-banner-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ---- status chip (every page): is the Slide Diction app open? Pulsing so it catches the eye ---- */
+.slidediction-chip{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:22px;background:#202124;color:#fff;font:500 13px/1.2 "Google Sans",Roboto,Arial,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.slidediction-chip .d{width:9px;height:9px;border-radius:50%;background:#ea4335;flex:0 0 auto;animation:slidediction-pulse-dot 1.6s ease-in-out infinite}
+.slidediction-chip[data-on="1"] .d{background:#34a853}
+.slidediction-chip .logo{font-weight:800;letter-spacing:.2px;background:#58cc02;color:#fff;border-radius:10px;padding:3px 9px;flex:0 0 auto;animation:slidediction-pulse 1.8s ease-in-out infinite}
+@keyframes slidediction-pulse{0%,100%{box-shadow:0 0 0 0 rgba(88,204,2,.55)}50%{box-shadow:0 0 0 7px rgba(88,204,2,0)}}
+
+/* ---- Slide Diction force download modal (center, white, minimal) ---- */
+.slidediction-force-modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483003;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.slidediction-force-modal-overlay.show{opacity:1;pointer-events:auto}
+.slidediction-force-modal{background:#fff;color:#202124;border-radius:16px;padding:32px 40px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.2);transform:scale(.92);transition:transform .2s ease, opacity .2s ease}
+.slidediction-force-modal-overlay.show .slidediction-force-modal{transform:scale(1)}
+.slidediction-force-modal .force-icon{font-size:36px;margin-bottom:12px;line-height:1}
+.slidediction-force-modal .force-title{font:600 18px/1.3 Roboto,"Google Sans",Arial,sans-serif;margin-bottom:8px;color:#1a1a1a}
+.slidediction-force-modal .force-text{font:400 15px/1.5 Roboto,"Google Sans",Arial,sans-serif;color:#3c4043}
+.slidediction-force-modal .force-link{color:#58cc02;text-decoration:underline;cursor:pointer;font-weight:500}
+.slidediction-force-modal .force-link:hover{color:#58a700}
+
+/* ---- Open-pill opening animation: staged progress, mini tab cards popping
+   out of the pill, success flash, and an error shake. Tabs open in the
+   background by design, so this makes the action unmissable. ---- */
+.slidediction-course.is-opening{animation:slidediction-pill-opening .8s ease-in-out infinite}
+@keyframes slidediction-pill-opening{0%,100%{transform:scale(1);box-shadow:0 1px 5px rgba(0,0,0,.35),0 0 0 0 rgba(88,204,2,.45)}50%{transform:scale(1.05);box-shadow:0 3px 10px rgba(0,0,0,.4),0 0 0 8px rgba(88,204,2,0)}}
+.slidediction-course.is-opened{animation:slidediction-pill-pop .55s ease-out}
+@keyframes slidediction-pill-pop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.slidediction-course.is-shake{animation:slidediction-pill-shake .45s ease-in-out}
+@keyframes slidediction-pill-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+/* Mini tab cards that fly from the pill up into the browser tab strip */
+.sd-fly-tab{position:fixed;z-index:2147483004;display:flex;align-items:center;gap:7px;margin:0;padding:8px 13px;border-radius:10px 10px 3px 3px;background:#fff;color:#202124;font:600 12.5px/1 Roboto,Arial,sans-serif;border-top:3px solid #58cc02;box-shadow:0 6px 20px rgba(0,0,0,.4);pointer-events:none;transform-origin:center;will-change:transform,opacity}
+.sd-fly-tab.sd-classwork{border-top-color:#58a700}
+.sd-fly-tab .sd-mini-dot{width:8px;height:8px;border-radius:50%;background:#58cc02;flex:0 0 auto}
+.sd-fly-tab.sd-classwork .sd-mini-dot{background:#58a700}
+
+/* ---- first-run connect wizard (pairing): shown once, until Slide Diction is located ---- */
+.slidediction-pairbox{position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:2147483005;width:min(92vw,470px);background:#fff;color:#202124;border-radius:16px;padding:22px 24px;box-shadow:0 14px 44px rgba(0,0,0,.35),0 0 0 1px rgba(88,204,2,.35);font-family:Roboto,"Google Sans",Arial,sans-serif;animation:slidediction-pair-in .35s ease-out}
+@keyframes slidediction-pair-in{from{opacity:0;transform:translateX(-50%) translateY(-14px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.slidediction-pairbox .sd-pair-title{font-size:18px;font-weight:700;margin-bottom:8px}
+.slidediction-pairbox .sd-pair-title span{font-size:13px;font-weight:500;color:#5f6368}
+.slidediction-pairbox .sd-pair-text,.slidediction-pairbox .sd-pair-steps{font-size:14px;line-height:1.55;color:#3c4043;margin-bottom:8px}
+.slidediction-pairbox .sd-pair-status{font-size:13px;line-height:1.5;white-space:pre-line;background:#e6f9d1;color:#2f6b00;border-radius:10px;padding:9px 12px;margin:10px 0 14px}
+.slidediction-pairbox .sd-pair-actions{display:flex;gap:8px;justify-content:flex-end}
+.slidediction-pairbox button{all:unset;box-sizing:border-box;padding:9px 18px;border-radius:16px;font:800 14px/1 "Nunito",Roboto,Arial,sans-serif;letter-spacing:.4px;cursor:pointer;background:linear-gradient(180deg,#61e002,#58cc02);color:#fff;box-shadow:0 4px 0 #58a700}
+.slidediction-pairbox button:hover{filter:brightness(1.07)}
+.slidediction-pairbox button:active{transform:translateY(3px);box-shadow:0 1px 0 #58a700}
+.slidediction-pairbox .sd-pair-close{background:#f1f3f4;color:#3c4043}
+.slidediction-pairbox .sd-pair-close:hover{background:#e0e3e7}
+
+/* ==== Slide Diction — Authentic Duolingo Classroom Theme (Zero Blue, Static Download Buttons, Open Pill Fly Animation, Green Ticks) ==== */
+.slidediction-dl,.slidediction-dl:hover,.slidediction-dl:active{all:unset;box-sizing:border-box;position:absolute;top:6px;right:6px;z-index:50;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px!important;background:#58cc02!important;color:#ffffff!important;border:0!important;box-shadow:0 4px 0 #46a302,0 6px 14px rgba(88,204,2,.22)!important;cursor:pointer;transform:none!important;animation:none!important;transition:background-color .12s ease!important}
+.slidediction-dl:hover{background:#61e002!important;outline:2px solid #89e219!important}
+.slidediction-dl:active{box-shadow:0 2px 0 #46a302!important}
+.slidediction-dl[data-state="busy"]{cursor:progress;background:#1b2b34!important;color:#89e219!important;border:2px solid #58cc02!important;box-shadow:0 3px 0 #263842!important}
+.slidediction-dl[data-state="done"],.slidediction-dl.is-added{background:#58cc02!important;color:#ffffff!important;border:2px solid #89e219!important;box-shadow:0 4px 0 #46a302!important}
+.slidediction-dl[data-state="done"] svg,.slidediction-dl.is-added svg{stroke:#ffffff!important;stroke-width:3!important}
+.slidediction-dl[data-state="fail"]{background:#ff4b4b!important;color:#ffffff!important;box-shadow:0 4px 0 #ea2b2b!important}
+.slidediction-dl .spin,.slidediction-topic-all .spin,.slidediction-course .spin{border-color:rgba(88,204,2,.28)!important;border-top-color:#89e219!important}
+.slidediction-dl .sd-pct-badge{font:900 11px/1 "Nunito",Roboto,Arial,sans-serif;color:#89e219;letter-spacing:-0.3px}
+
+.slidediction-course,.slidediction-course:hover,.slidediction-course:active{background:#58cc02!important;color:#ffffff!important;border:0!important;border-radius:14px!important;box-shadow:0 4px 0 #46a302,0 7px 16px rgba(88,204,2,.24)!important;font:800 13.5px/1 "Nunito","Google Sans",Roboto,Arial,sans-serif!important;transition:background-color .12s ease!important}
+.slidediction-course:hover{background:#61e002!important}
+.slidediction-course[data-state="busy"]{background:#22353f!important;color:#ffffff!important;box-shadow:0 3px 0 #131f24!important}
+.slidediction-course[data-state="done"]{background:#58cc02!important;color:#ffffff!important;box-shadow:0 4px 0 #46a302!important}
+.slidediction-course[data-state="fail"]{background:#ff4b4b!important;color:#ffffff!important;box-shadow:0 4px 0 #ea2b2b!important}
+.slidediction-opened-top{background:#1b2b34!important;color:#89e219!important;border-bottom:2px solid #37464f!important;font-family:"Nunito","Google Sans",Roboto,Arial,sans-serif!important;font-weight:800!important}
+
+.sd-fly-tab{background:#1b2b34!important;color:#ffffff!important;border:2px solid #58cc02!important;border-top:4px solid #58cc02!important;border-radius:12px 12px 4px 4px!important;font-family:"Nunito","Google Sans",Roboto,Arial,sans-serif!important;font-weight:800!important}
+.sd-fly-tab.sd-classwork{border-color:#89e219!important;border-top-color:#89e219!important}
+.sd-fly-tab .sd-mini-dot{background:#58cc02!important}
+.sd-fly-tab.sd-classwork .sd-mini-dot{background:#89e219!important}
+
+.slidediction-topic-all,.slidediction-topic-all:hover,.slidediction-topic-all:active{background:#58cc02!important;color:#ffffff!important;border:0!important;border-radius:15px!important;box-shadow:0 4px 0 #46a302!important;font:800 14.5px/1 "Nunito","Google Sans",Roboto,Arial,sans-serif!important;transform:none!important;animation:none!important;transition:background-color .12s ease!important}
+.slidediction-dropdown-all{height:36px!important;min-width:180px!important;margin:4px 16px 8px!important;padding:0 16px!important;border-radius:12px!important;font-size:13px!important;display:inline-flex!important;align-items:center!important;gap:7px!important;width:fit-content!important;max-width:calc(100% - 32px)!important;flex-shrink:0!important}
+.slidediction-dropdown-all .i svg{width:17px!important;height:17px!important}
+.slidediction-topic-all:hover{background:#61e002!important;box-shadow:0 4px 0 #46a302,0 7px 16px rgba(88,204,2,.24)!important}
+.slidediction-topic-all[data-state="busy"]{background:#1b2b34!important;color:#89e219!important;border:2px solid #58cc02!important;box-shadow:0 3px 0 #263842!important}
+.slidediction-topic-all[data-state="done"]{background:#58cc02!important;color:#ffffff!important;box-shadow:0 4px 0 #46a302!important}
+.slidediction-topic-all[data-state="fail"]{background:#ff4b4b!important;color:#ffffff!important;box-shadow:0 4px 0 #ea2b2b!important}
+
+.slidediction-toast{border-radius:16px!important;font:800 13.5px/1.45 "Nunito","Google Sans",Roboto,Arial,sans-serif!important;background:#1b2b34!important;color:#ffffff!important;border:2px solid #37464f!important;box-shadow:0 4px 0 #263842,0 14px 36px rgba(0,0,0,.35)!important}
+.slidediction-toast.success{background:#58cc02!important;color:#ffffff!important;border-color:#46a302!important;box-shadow:0 4px 0 #46a302!important}
+.slidediction-toast.info{background:#1b2b34!important;color:#ffc800!important;border-color:#e5a400!important;box-shadow:0 4px 0 #263842!important}
+.slidediction-toast.error{background:#ff4b4b!important;color:#ffffff!important;border-color:#ea2b2b!important;box-shadow:0 4px 0 #ea2b2b!important}
+
+.slidediction-detecting.connected .detecting-inner{background:#58cc02!important;color:#ffffff!important}
+.slidediction-detecting.not-running .detecting-inner{background:#ff4b4b!important;color:#ffffff!important}
+
+.slidediction-banner{background:#1b2b34!important;color:#ffffff!important;border:2px solid #58cc02!important;border-radius:18px!important;box-shadow:0 5px 0 #263842,0 10px 24px rgba(0,0,0,.22)!important;font:700 14px/1.5 "Nunito","Google Sans",Roboto,Arial,sans-serif!important;animation:none!important}
+.slidediction-banner .logo{background:#58cc02!important;color:#ffffff!important;border-radius:12px!important;box-shadow:0 3px 0 #46a302!important;animation:none!important}
+
+.slidediction-chip{background:#1b2b34!important;color:#ffffff!important;border:2px solid #37464f!important;border-radius:16px!important;box-shadow:0 4px 0 #263842!important;font:800 12.5px/1.2 "Nunito","Google Sans",Roboto,Arial,sans-serif!important}
+.slidediction-chip .logo{background:#58cc02!important;color:#ffffff!important;border-radius:10px!important;animation:none!important}
+.slidediction-chip .d{animation:none!important}
+.slidediction-chip[data-on="1"] .d{background:#58cc02!important}
+
+.slidediction-force-modal,.slidediction-pairbox{background:#1b2b34!important;color:#ffffff!important;border:2px solid #37464f!important;border-radius:22px!important;box-shadow:0 6px 0 #263842,0 24px 70px rgba(0,0,0,.45)!important;font-family:"Nunito","Google Sans",Roboto,Arial,sans-serif!important}
+.slidediction-pairbox .sd-pair-head{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:10px!important;margin-bottom:8px!important}
+.slidediction-pairbox .sd-pair-head .sd-pair-title{margin-bottom:0!important}
+.slidediction-pairbox .sd-pair-title,.slidediction-force-modal .force-title{color:#ffffff!important}
+.slidediction-pairbox .sd-pair-title span{color:#89e219!important;font-weight:700!important}
+.slidediction-pairbox .sd-pair-text,.slidediction-pairbox .sd-pair-steps,.slidediction-pairbox .sd-pair-disclosure,.slidediction-force-modal .force-text{color:#afbec6!important;font-size:13px!important;line-height:1.5!important;margin-bottom:8px!important}
+.slidediction-pairbox .sd-pair-disclosure{background:#131f24!important;border:1px solid #37464f!important;border-radius:12px!important;padding:9px 11px!important;font-size:12px!important}
+.slidediction-pairbox .sd-pair-disclosure b{color:#ffffff!important}
+.slidediction-pairbox .sd-pair-disclosure a{color:#89e219!important;font-weight:800!important;text-decoration:underline!important}
+.slidediction-pairbox .sd-pair-status{background:#22353f!important;color:#89e219!important;border:2px solid #58cc02!important;border-radius:12px!important}
+.slidediction-pairbox button{background:#58cc02!important;color:#ffffff!important;border-radius:14px!important;box-shadow:0 4px 0 #46a302!important;font:800 13.5px/1 "Nunito",Roboto,Arial,sans-serif!important}
+.slidediction-pairbox button:active{transform:none!important;box-shadow:0 2px 0 #46a302!important}
+.slidediction-pairbox .sd-pair-close,.slidediction-pairbox .sd-pair-later,.slidediction-pairbox .sd-pair-x{background:#22353f!important;color:#afbec6!important;box-shadow:0 3px 0 #131f24!important;border:1px solid #37464f!important}
+.slidediction-pairbox .sd-pair-x{padding:4px 9px!important;border-radius:10px!important;font-size:16px!important;line-height:1!important;flex:none!important}
+.slidediction-pairbox .sd-pair-close:hover,.slidediction-pairbox .sd-pair-later:hover,.slidediction-pairbox .sd-pair-x:hover{color:#ffffff!important;border-color:#58cc02!important}
+
+/* ---- Live Download % Progress Dock ---- */
+.slidediction-dual-dock{position:fixed;right:18px;bottom:18px;z-index:2147483006;width:min(340px,calc(100vw - 36px));max-height:52vh;overflow:auto;background:#131f24;color:#ffffff;border:2px solid #37464f;border-radius:20px;padding:14px;box-shadow:0 6px 0 #263842,0 18px 44px rgba(0,0,0,.45);font-family:"Nunito",Roboto,Arial,sans-serif}
+.slidediction-dual-dock .sd-dock-head{font-size:13.5px;font-weight:900;margin-bottom:10px;color:#89e219}
+.slidediction-dual-dock .sd-dock-item{background:#1b2b34;border:2px solid #37464f;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.slidediction-dual-dock .sd-dock-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:7px;color:#ffffff}
+.slidediction-dual-dock .sd-dock-row{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#afbec6;margin:4px 0 3px}
+.slidediction-dual-dock .sd-dock-row b{color:#ffffff}
+.slidediction-dual-dock .sd-dock-bar{height:9px;border-radius:999px;background:#22353f;overflow:hidden}
+.slidediction-dual-dock .sd-dock-fill{height:100%;border-radius:999px;transition:width .2s ease}
+.slidediction-dual-dock .sd-dock-fill.dl{background:#58cc02}
+.slidediction-dual-dock .sd-dock-stage{font-size:11px;font-weight:700;color:#afbec6;margin-top:6px}
